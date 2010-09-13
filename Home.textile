@@ -12,7 +12,7 @@ The @erlport@ Python library implements "Erlang external term format":http://www
 
 The library exports the following classes and functions:
 
-* @Port(packet=1, use_stdio=False)@ - class implementing port which connects with the corresponding Erlang port. See "open_port/2":http://erlang.org/doc/man/erlang.html#open_port-2 for description of @packet@ and @use_stdio@ arguments.
+* @Port(packet=1, use_stdio=False, compressed=False)@ - class implementing port which connects with the corresponding Erlang port. See "open_port/2":http://erlang.org/doc/man/erlang.html#open_port-2 for description of @packet@ and @use_stdio@ arguments. @compressed@ is the zlib compression level or True for the default of 6.
 
 * @Protocol()@ - class which simplifies creation of request-response protocols.
 
@@ -24,7 +24,7 @@ The library exports the following classes and functions:
 
 * @decode(str)@ - function to convert binary data into a term.
 
-* @encode(term)@ - function to convert a term into the external format.
+* @encode(term, compressed=False)@ - function to convert a term into the external format. @compressed@ is the zlib compression level or True for the default of 6.
 
 * @IncompleteData@ - exception raised by @decode()@ in case of incomplete input data.
 
