@@ -8,7 +8,7 @@ Project URLs:
 
 h2. Description
 
-The @erlport@ Python library implements "Erlang external term format":http://www.erlang.org/doc/apps/erts/erl_ext_dist.html and "Erlang port protocol":http://erlang.org/doc/man/erlang.html#open_port-2 for easier integration Python and Erlang.
+The @erlport@ Python library implements "Erlang external term format":http://www.erlang.org/doc/apps/erts/erl_ext_dist.html and "Erlang port protocol":http://erlang.org/doc/man/erlang.html#open_port-2 for easier integration of Python and Erlang.
 
 The library exports the following classes and functions:
 
