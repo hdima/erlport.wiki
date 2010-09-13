@@ -18,7 +18,7 @@ The library exports the following classes and functions:
 
 * @Atom(str)@ - class which represents an Erlang atom.
 
-* @String(unicode)@ - class representing an Erlang string which also can be an array of integers.
+* @String(unicode | list)@ - class representing an Erlang string. Must be used as a wrapper if Unicode string expected instead of a list.
 
 * @decode(str)@ - function to convert binary data into a term.
 
@@ -56,7 +56,7 @@ bc..    from erlport import Port, Protocol
 
     if __name__ == "__main__":
         proto = HelloProtocol()
-        proto.run(Port())
+        proto.run(Port(use_stdio=True))
 
 p. On the Erlang side function @hello()@ can be called like this:
 
@@ -64,8 +64,7 @@ bc..    -module(hello).
     -export([hello/1]).
 
     hello(Name) ->
-        Port = open_port({spawn, "python hello.py"},
-            [{packet, 1}, nouse_stdio, binary]),
+        Port = open_port({spawn, "python hello.py"}, [{packet, 1}, binary]),
         port_command(Port, term_to_binary({hello, Name})),
         receive
             {Port, {data, Data}} ->
@@ -80,6 +79,12 @@ bc..    1> c(hello).
     "Hello, Bob"
 
 p. 
+
+h2. Notes for Windows users
+
+* It seems Erlang's @open_port@ function ignores @nouse_stdio@ option on Windows. So the @Port@ class must be instantiated with @use_stdio=True@ argument.
+* Python must be ran with @-u@ option to open @stdin@/@stdout@ in binary mode.
+
 
 h2. Feedback
 
