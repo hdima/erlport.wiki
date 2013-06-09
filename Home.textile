@@ -1,3 +1,0 @@
-h1. Erlang port protocol
-
-Check "http://erlport.org":http://erlport.org for details
