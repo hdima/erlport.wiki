@@ -1,4 +1,4 @@
-Erlang port protocol
---------------------
+ErlPort - connect Erlang to other languages
+-------------------------------------------
 
-Check http://erlport.org for details
+Please check http://erlport.org for details
